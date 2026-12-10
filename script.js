@@ -1,13 +1,9 @@
 (function () {
   'use strict';
 
-  var WA_NUMBER = '51987168884'; // WhatsApp de Kikode (sin + ni espacios)
-
-  /* Año del pie de página */
+  var WA_NUMBER = '51987168884'; 
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
-
-  /* Menú en celular */
   var toggle = document.querySelector('.nav__toggle');
   var menu = document.getElementById('menu');
   if (toggle && menu) {
@@ -23,8 +19,6 @@
       }
     });
   }
-
-  /* Código que se escribe solo, con el cursor rosa (el sello de Kikode) */
   var box = document.getElementById('typed');
   if (box) {
     var lines;
@@ -35,8 +29,6 @@
       var cursor = document.createElement('i');
       cursor.className = 'cursor';
       cursor.setAttribute('aria-hidden', 'true');
-
-      // Cada línea se arma con etiquetas de color: <c> <v> <p> <s> <n> <d>
       var map = { c: 'c', v: 'v', p: 'p', s: 's', n: 'n', d: 'd' };
       var rows = lines.map(function () {
         var row = document.createElement('span');
@@ -44,8 +36,6 @@
         box.appendChild(row);
         return row;
       });
-
-      // Convierte "<c>texto</c>" en piezas {clase, texto}
       function parse(str) {
         var out = [], re = /<([cvpsnd])>([\s\S]*?)<\/\1>|([^<]+)/g, m;
         while ((m = re.exec(str))) {
@@ -91,8 +81,6 @@
       }
     }
   }
-
-  /* Formulario: arma el mensaje y abre WhatsApp */
   var form = document.getElementById('form');
   if (form) {
     var errorBox = document.getElementById('error');
